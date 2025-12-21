@@ -19,13 +19,10 @@ const TaskList = () => {
     },
     [dispatch]
   );
-  const pendingTasksCount = useMemo(() => {
-    return tasks.filter((task)=>!task.completed).length
-  }, [tasks]);
+  
 
   return (
-    <div>
-      <p>Pending Tasks:{pendingTasksCount}</p>
+    <div className="grow pt-2 overflow-y-auto">
       <ul>
         {tasks.map((task) => (
           <TaskItem
