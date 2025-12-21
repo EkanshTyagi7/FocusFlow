@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useCallback, useMemo, useState } from "react";
 import { TaskContext } from "../context/taskContext";
 import TaskItem from "./TaskItem";
 
@@ -6,16 +6,26 @@ const TaskList = () => {
   const { state, dispatch } = useContext(TaskContext);
   const tasks = state.tasks;
 
-  const handleTaskDeletion = (id) => {
-    dispatch({ type: "DELETE_TASK", payload: id });
-  };
+  const handleTaskDeletion = useCallback(
+    (id) => {
+      dispatch({ type: "DELETE_TASK", payload: id });
+    },
+    [dispatch]
+  );
 
-  const handleTaskToggle = (id) => {
-    dispatch({ type: "TOGGLE_TASK", payload: id });
-  };
+  const handleTaskToggle = useCallback(
+    (id) => {
+      dispatch({ type: "TOGGLE_TASK", payload: id });
+    },
+    [dispatch]
+  );
+  const pendingTasksCount = useMemo(() => {
+    return tasks.filter((task)=>!task.completed).length
+  }, [tasks]);
 
   return (
     <div>
+      <p>Pending Tasks:{pendingTasksCount}</p>
       <ul>
         {tasks.map((task) => (
           <TaskItem

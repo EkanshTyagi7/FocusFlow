@@ -18,7 +18,7 @@ const TaskInput = () => {
   return (
     <div>
       <input value={text} onChange={(e)=>setText(e.target.value)}/>
-      <button onClick={handleTaskCreation}></button>
+      <button onClick={handleTaskCreation}>Add</button>
     </div>
   )
 }

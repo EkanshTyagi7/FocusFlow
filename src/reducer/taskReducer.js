@@ -27,6 +27,11 @@ export const reducerFunction = (state, action) => {
           return task;
         }),
       };
+    case "LOAD_TASKS":
+      return{
+        ...state,
+        tasks:action.payload
+      }
 
     default:
       return state;

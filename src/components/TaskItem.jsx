@@ -1,6 +1,8 @@
 import React from 'react'
+import { memo } from 'react';
 
 const TaskItem = ({task,onDelete,onToggle}) => {
+    console.log("Task rendered",task.id);
   return (
     <div>
       {task.title}
@@ -10,4 +12,4 @@ const TaskItem = ({task,onDelete,onToggle}) => {
   )
 }
 
-export default TaskItem
+export default memo(TaskItem)
